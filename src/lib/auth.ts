@@ -6,10 +6,10 @@ import { SignJWT, jwtVerify } from "jose";
 export const ADMIN_COOKIE = "kiln_admin";
 export const DEMO_PASSWORD = "kiln-demo";
 
-export const usingDemoPassword = () => !process.env.ADMIN_PASSWORD;
-export const adminPassword = () => process.env.ADMIN_PASSWORD ?? DEMO_PASSWORD;
+export const usingDemoPassword = () => !process.env.ADMIN_PASSWORD?.trim();
+export const adminPassword = () => process.env.ADMIN_PASSWORD?.trim() || DEMO_PASSWORD;
 
-const secret = () => new TextEncoder().encode(process.env.AUTH_SECRET ?? "kiln-dev-secret-change-me-in-production");
+const secret = () => new TextEncoder().encode(process.env.AUTH_SECRET?.trim() || "kiln-dev-secret-change-me-in-production");
 
 export async function createAdminSession() {
   const token = await new SignJWT({ role: "admin" })

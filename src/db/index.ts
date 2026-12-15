@@ -2,10 +2,11 @@ import "server-only";
 import { createClient } from "@libsql/client";
 import { drizzle } from "drizzle-orm/libsql";
 import * as schema from "./schema";
+import { databaseAuthToken, databaseUrl } from "./config";
 
 const client = createClient({
-  url: process.env.DATABASE_URL ?? "file:./data/kiln.db",
-  authToken: process.env.DATABASE_AUTH_TOKEN,
+  url: databaseUrl(),
+  authToken: databaseAuthToken(),
 });
 
 export const db = drizzle(client, { schema });

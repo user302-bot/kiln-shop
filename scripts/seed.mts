@@ -3,9 +3,10 @@ import { drizzle } from "drizzle-orm/libsql";
 import { count } from "drizzle-orm";
 import { orderItems, orders, products } from "../src/db/schema";
 import { SEED_PRODUCTS } from "../src/db/seed-data";
+import { databaseAuthToken, databaseUrl } from "../src/db/config";
 
 const db = drizzle(
-  createClient({ url: process.env.DATABASE_URL ?? "file:./data/kiln.db", authToken: process.env.DATABASE_AUTH_TOKEN }),
+  createClient({ url: databaseUrl(), authToken: databaseAuthToken() }),
 );
 const force = process.argv.includes("--force");
 

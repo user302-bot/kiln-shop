@@ -59,10 +59,18 @@ Stripe test card: `4242 4242 4242 4242`, any future date, any CVC.
 
 ## Deploy
 
-1. Create a free database on [Turso](https://turso.tech) and copy its URL and token.
-2. Import this repository on [Vercel](https://vercel.com) and add the environment variables above.
-3. Deploy. The build runs the migrations and adds the starter products.
-4. Optional: in the Stripe dashboard (test mode) add a webhook to `https://<your-site>/api/stripe/webhook` for `checkout.session.completed`.
+The shop runs on [Vercel](https://vercel.com) with a [Turso](https://turso.tech) database. Both have free plans.
+
+1. In Turso, create a database and copy its URL (`libsql://...`) and an auth token.
+2. In Vercel, import this repository. Next.js is detected on its own.
+3. Before the first deploy, add these environment variables:
+   - `DATABASE_URL` and `DATABASE_AUTH_TOKEN` from Turso (required on Vercel: the build stops without them)
+   - `AUTH_SECRET`: a long random string, for example from `openssl rand -base64 32`
+   - `ADMIN_PASSWORD`: optional, otherwise the demo password `kiln-demo` is used
+4. Deploy. The build applies the migrations and adds the starter products and sample orders once. Later deploys keep the data.
+5. Optional: add the Stripe test keys, and in the Stripe dashboard (test mode) add a webhook to `https://<your-site>/api/stripe/webhook` for `checkout.session.completed`.
+
+To reset the demo data, run `DATABASE_URL=... DATABASE_AUTH_TOKEN=... npx tsx scripts/seed.mts --force`.
 
 ## Project structure
 
