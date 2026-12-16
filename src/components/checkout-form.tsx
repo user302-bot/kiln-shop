@@ -17,10 +17,11 @@ export function CheckoutForm({ lines, promo, stripe }: Props) {
   const v = state?.values ?? {};
   const err = state?.errors ?? {};
 
-  const field = (name: string, label: string, props: React.ComponentProps<"input"> = {}) => (
-    <div className={props.className}>
+  // className styles the wrapper (grid span); the input always keeps the "field" look.
+  const field = (name: string, label: string, { className, ...props }: React.ComponentProps<"input"> = {}) => (
+    <div className={className}>
       <label className="label" htmlFor={name}>{label}</label>
-      <input id={name} name={name} className="field" defaultValue={v[name]} aria-invalid={Boolean(err[name])} aria-describedby={err[name] ? `${name}-err` : undefined} {...props} />
+      <input {...props} id={name} name={name} className="field" defaultValue={v[name]} aria-invalid={Boolean(err[name])} aria-describedby={err[name] ? `${name}-err` : undefined} />
       {err[name] && <p id={`${name}-err`} className="err mt-1">{err[name]}</p>}
     </div>
   );
